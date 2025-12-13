@@ -27,6 +27,11 @@ body {
     color: var(--on-background);
     background-color: var(--background);
     transition: background-color 0.75s ease, color 0.75s ease;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* iOS safe area support */
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
 }
 
 main {
@@ -42,11 +47,22 @@ a:hover {
     padding-bottom: 5px;
     border-bottom: 5px solid var(--on-background);
 }
+
+/* iOS touch states instead of hover */
+@media (hover: none) and (pointer: coarse) {
+    a:active {
+        padding-bottom: 5px;
+        border-bottom: 5px solid var(--on-background);
+    }
+    .social-media-icons i:active {
+        transform: scale(1.1);
+    }
+}
 /* NavBar */
 .menu-icon {
     position: fixed;
-    top: 15px;
-    left: 15px;
+    top: calc(15px + env(safe-area-inset-top));
+    left: calc(15px + env(safe-area-inset-left));
     width: 2rem;
     height: 2rem;
     display: flex;
@@ -54,6 +70,8 @@ a:hover {
     justify-content: space-around;
     cursor: pointer;
     z-index: 10;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
 }
 .menu-icon div {
     height: 0.25rem;
@@ -68,13 +86,16 @@ a:hover {
     transform: translateY(-0.75rem) rotate(45deg);
 }
 .nav-wrapper {
-    height: 60px;
+    height: calc(60px + env(safe-area-inset-top));
     position: fixed;
     top: 0;
     left: 0;
     background: var(--background);
     width: 100%;
     z-index: 10;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    transform: translateZ(0);
 }
 nav {
     height: 100%;
@@ -82,10 +103,13 @@ nav {
     position: fixed;
     top: 0;
     left: 0;
-    transform: translateX(-100%);
+    transform: translateX(-100%) translateZ(0);
     transition: 0.3s ease-in-out;
     width: 200px;
     z-index: 2;
+    -webkit-overflow-scrolling: touch;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
 }
 nav ul {
     list-style: none;
@@ -97,7 +121,7 @@ nav ul {
     font-size: 2rem;
 }
 nav.active {
-    transform: translateX(0);
+    transform: translateX(0) translateZ(0);
 }
 nav ul li {
     margin: 1rem 0;
@@ -118,13 +142,15 @@ h2 {
 /* Section 1 */
 /* Dark Mode Switch */
 .theme-switcher {
-    z-index: 100;;
+    z-index: 100;
     position: fixed;
-    top: 15px;
-    right: 25px;
+    top: calc(15px + env(safe-area-inset-top));
+    right: calc(25px + env(safe-area-inset-right));
     cursor: pointer;
     display: flex;
     align-items: center;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
 }
 
 .theme-switcher span {
@@ -180,6 +206,8 @@ h2 {
     animation: focus-in-contract 3s linear;
     transition: transform 0.5s ease;
     cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
 }
 
 .social-media-icons i:hover {
