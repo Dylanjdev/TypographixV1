@@ -140,6 +140,10 @@ h2 {
     font-size: 40px;
 }
 /* Section 1 */
+#section-1 {
+    padding-top: 80px;
+}
+
 /* Dark Mode Switch */
 .theme-switcher {
     z-index: 100;
@@ -197,8 +201,7 @@ h2 {
 
 .social-media-icons {
     font-size: 70px;
-    position: relative;
-    top: -80px;
+    margin-top: 20px;
     text-align: center;
 }
 
@@ -216,22 +219,35 @@ h2 {
 /* Section 2 */
 #section-2 h2 {
     margin-top: 50px;
+    margin-bottom: 30px;
 }
 
 .main-image {
-height: 50%;
-width: auto;
-position: relative;
-top: -25%;
-padding: 20px;
-border: 10px solid var(--on-background);
+    height: 50%;
+    width: auto;
+    padding: 20px;
+    border: 10px solid var(--on-background);
 }
 
 /* Section 3 */
+#section-3 {
+    flex-direction: column;
+    justify-content: flex-start;
+    padding-top: 80px;
+}
+
+#section-3 h2 {
+    margin-bottom: 30px;
+    margin-top: 0;
+}
+
 .image-container {
-    position: relative;
-    top: -25%;
-    height: 50vh;
+    height: auto;
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
 }
 
 .small-image {
@@ -239,6 +255,7 @@ border: 10px solid var(--on-background);
     width: auto;
     padding: 20px;
     border: 10px solid var(--on-background);
+    display: block;
 }
 
 .small-image:not(:first-child) {
@@ -299,7 +316,6 @@ border: 10px solid var(--on-background);
     .main-image {
         height: auto;
         width: 75%;
-        top: -5%;
     }
 
     .small-image {
@@ -319,7 +335,6 @@ border: 10px solid var(--on-background);
         width: 85%;
         border-width: 5px;
         padding: 10px;
-        top: -35%;
     }
 
     /* Section 3 */
@@ -371,7 +386,7 @@ border: 10px solid var(--on-background);
     /* Section 1 */
     .social-media-icons {
         font-size: 45px;
-        top: -50%;
+        margin-top: 10px;
     }
 
     /* Section 2 */
@@ -380,7 +395,6 @@ border: 10px solid var(--on-background);
         max-width: 85%;
         border-width: 5%;
         padding: 10px;
-        top: -45%;
     }
     /* Section 3 */
     .small-image {
